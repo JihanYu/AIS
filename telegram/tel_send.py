@@ -1,6 +1,9 @@
 import requests
 import sys
-sys.path.insert(0, ".")
+import os
+
+# 이 파일 위치(telegram/)에서 한 단계 위(AIS/)를 경로에 추가
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config.config import telegram_token, telegram_chat_id
 
 
