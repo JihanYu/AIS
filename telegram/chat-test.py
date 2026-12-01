@@ -1,7 +1,9 @@
 import time
 import requests
 import sys
-sys.path.insert(0, ".")
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config.config import telegram_token, telegram_chat_id
 from telegram.tel_send import send_message
 
