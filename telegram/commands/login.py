@@ -3,7 +3,8 @@ from config.config import (
     paper_host_url, paper_app_key, paper_app_secret,
     real_host_url, real_app_key, real_app_secret,
 )
-from utils.session import set_session
+from utils.session import set_session, stop_event
+from utils import renewal
 from telegram.tel_send import send_message
 
 _MODE_MAP = {
@@ -12,12 +13,37 @@ _MODE_MAP = {
 }
 
 
-def handle(args: str) -> None:
-    """login paper | login real 처리"""
-    mode = args.strip().lower()
+def _handle_renewal(time_str: str) -> None:
+    """login renewal HH:MM — 자동 갱신 시각 변경"""
+    try:
+        h_str, m_str = time_str.split(":")
+        hour, minute = int(h_str), int(m_str)
+        assert 0 <= hour <= 23 and 0 <= minute <= 59
+    except Exception:
+        send_message("⚠️ 형식 오류: <code>login renewal HH:MM</code> (예: login renewal 8:50)")
+        return
 
+    renewal.set_renewal_time(hour, minute)
+    print(f"[갱신 시간 변경] {hour:02d}:{minute:02d}")
+    send_message(f"⏰ 토큰 자동 갱신 시간이 <b>{hour:02d}:{minute:02d}</b>으로 설정됐습니다.")
+
+
+def handle(args: str) -> None:
+    """login paper | login real | login renewal HH:MM 처리"""
+    args = args.strip()
+
+    if args.lower().startswith("renewal"):
+        _handle_renewal(args[len("renewal"):].strip())
+        return
+
+    mode = args.lower()
     if mode not in _MODE_MAP:
-        send_message("⚠️ 사용법: <code>login paper</code> 또는 <code>login real</code>")
+        send_message(
+            "⚠️ 사용법:\n"
+            "• <code>login paper</code>\n"
+            "• <code>login real</code>\n"
+            "• <code>login renewal HH:MM</code>"
+        )
         return
 
     label, host_url, app_key, app_secret = _MODE_MAP[mode]
@@ -26,10 +52,13 @@ def handle(args: str) -> None:
     token = fn_au10001(host_url, app_key, app_secret)
     if token:
         set_session(token, mode, host_url)
+        h, m = renewal.get_renewal_time()
+        renewal.start(stop_event)
         print(f"[로그인 성공] {label} | 토큰: {token}")
         send_message(
             f"✅ {label} 로그인 성공\n"
-            f"토큰: <code>{token[:20]}…</code>"
+            f"토큰: <code>{token[:20]}…</code>\n"
+            f"자동 갱신: 매일 <b>{h:02d}:{m:02d}</b>"
         )
     else:
         print(f"[로그인 실패] {label} | 토큰 발급 실패")

@@ -3,6 +3,7 @@ import time
 from telegram.tel_recv import get_updates, parse_text
 from telegram.commands import dispatch
 from telegram.tel_send import send_message
+from utils.session import stop_event
 
 
 def main() -> None:
@@ -10,7 +11,7 @@ def main() -> None:
     send_message("🤖 자동매매 시스템 시작. 명령을 입력하세요.")
 
     offset = 0
-    while True:
+    while not stop_event.is_set():
         try:
             updates = get_updates(offset=offset)
             for update in updates:
@@ -22,6 +23,8 @@ def main() -> None:
         except Exception as e:
             print(f"[오류] {e}")
             time.sleep(5)
+
+    print("자동매매 시스템 종료")
 
 
 if __name__ == "__main__":

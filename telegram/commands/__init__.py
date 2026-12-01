@@ -1,8 +1,9 @@
-from telegram.commands import login
+from telegram.commands import login, power
 from telegram.tel_send import send_message
 
 _COMMANDS = {
     "login": login.handle,
+    "power": power.handle,
 }
 
 
