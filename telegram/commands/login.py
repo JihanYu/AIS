@@ -26,9 +26,11 @@ def handle(args: str) -> None:
     token = fn_au10001(host_url, app_key, app_secret)
     if token:
         set_session(token, mode, host_url)
+        print(f"[로그인 성공] {label} | 토큰: {token}")
         send_message(
             f"✅ {label} 로그인 성공\n"
             f"토큰: <code>{token[:20]}…</code>"
         )
     else:
+        print(f"[로그인 실패] {label} | 토큰 발급 실패")
         send_message(f"❌ {label} 토큰 발급 실패. API 키와 서버 상태를 확인하세요.")
