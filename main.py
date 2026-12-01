@@ -24,18 +24,11 @@ def fn_au10001(host, app_key, app_secret):
 
     response = requests.post(url, headers=headers, json=data, timeout=10)
 
-    print("Code:", response.status_code)
-    print(
-        "Header:",
-        json.dumps(
-            {k: response.headers.get(k) for k in ["next-key", "cont-yn", "api-id"]},
-            indent=4,
-            ensure_ascii=False,
-        ),
-    )
     body = response.json()
-    print("Body:", json.dumps(body, indent=4, ensure_ascii=False))
-    return body.get("token")
+    token = body.get("token")
+    if response.status_code != 200 or not token:
+        print("토큰 발급 실패:", response.status_code, json.dumps(body, ensure_ascii=False))
+    return token
 
 
 if __name__ == "__main__":
