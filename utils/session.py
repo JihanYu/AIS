@@ -1,5 +1,9 @@
 """프로그램 실행 중 로그인 상태를 메모리에 보관합니다."""
 
+import threading
+
+stop_event = threading.Event()
+
 _state: dict = {
     "token": None,
     "mode": None,      # "paper" | "real"
