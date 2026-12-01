@@ -26,6 +26,6 @@ paper_app_key = lines[2]
 paper_app_secret = lines[3]
 
 # 텔레그램용 챗 아이디와 토큰
-telegram_chat_id = ""
-telegram_token = ""
+telegram_chat_id = "8826401258"
+telegram_token = "9028841383:AAHlRvfYqBgGRpEVOVJJLj81Ftb2429J2a8"
 
