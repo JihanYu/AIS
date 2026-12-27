@@ -54,6 +54,10 @@ AIS/
 | `config/data/` | JSON 설정 파일만 (소스코드 없음) |
 | `tr_docs/` | API 명세 문서만 (소스코드 없음) |
 
+### TR 명세서
+- TR에 필요한 명세서는 `tr_docs/` 폴더에 있다. 파일명은 `{TR 코드}.json` 형식이다 (예: `tr_docs/au10001.json`, 접근토큰 발급).
+- TR 호출 코드를 작성하거나 수정하기 전에 해당 TR의 명세서를 먼저 확인한다.
+
 ### 텔레그램 메시지 전송
 - `telegram/tel_send.py`의 `send_message(message: str) -> bool` 사용
 - `parse_mode="HTML"` 적용 중 — HTML 태그 사용 가능

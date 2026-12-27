@@ -1,0 +1,310 @@
+{
+  "_meta": {
+    "출처": "키움 REST API 문서.pdf, 12쪽(au10001 전체), 945~946쪽(공통 오류코드), 14쪽(ka00001, 토큰 사용 방법)",
+    "표기_규칙": {
+      "null": "문서의 해당 칸이 비어 있음",
+      "description_원문": "문서에 적힌 그대로",
+      "_해석": "문서에 없고 예시나 다른 TR을 보고 추정한 내용"
+    }
+  },
+  "api_id": "au10001",
+  "api_명": "접근토큰 발급",
+  "메뉴_위치": "OAuth 인증 > 접근토큰발급 > 접근토큰 발급(au10001)",
+  "분류": {
+    "대분류": "OAuth 인증",
+    "중분류": "접근토큰발급"
+  },
+  "개요": null,
+  "사용법": {
+    "method": "POST",
+    "domain": {
+      "운영": "https://api.kiwoom.com",
+      "모의투자": "https://mockapi.kiwoom.com"
+    },
+    "url": "/oauth2/token",
+    "full_url": {
+      "운영": "https://api.kiwoom.com/oauth2/token",
+      "모의투자": "https://mockapi.kiwoom.com/oauth2/token"
+    },
+    "format": "JSON",
+    "content_type": "application/json;charset=UTF-8",
+    "tr_호출_한도": "초당 5회",
+    "호출_순서": [
+      "앱키(appkey)와 시크릿키(secretkey)를 준비한다.",
+      "운영 또는 모의투자 도메인의 /oauth2/token에 요청 바디를 JSON으로 POST한다.",
+      "응답의 token과 expires_dt를 저장한다.",
+      "다른 TR을 호출할 때 요청 헤더 authorization에 'Bearer {token}' 형식으로 넣는다. (14쪽 ka00001 등 다른 TR의 헤더 설명 근거)",
+      "토큰을 폐기하려면 접근토큰폐기(au10002, POST /oauth2/revoke)를 호출한다. (13쪽)"
+    ]
+  },
+  "request": {
+    "header": [
+      {
+        "구분": "Header",
+        "element": "Content-Type",
+        "한글명": null,
+        "type": null,
+        "required": null,
+        "length": null,
+        "description_원문": null,
+        "값": "application/json;charset=UTF-8",
+        "_notes": "Request 표가 아니라 '기본정보' 항목에 있는 값이다."
+      }
+    ],
+    "header_notes": "이 TR의 Request 표에는 Header 행이 없다. 다른 TR에 있는 api-id, authorization, cont-yn, next-key도 표에 없다.",
+    "body": [
+      {
+        "구분": "Body",
+        "element": "grant_type",
+        "한글명": "grant_type",
+        "type": "String",
+        "required": true,
+        "length": null,
+        "description_원문": "client_credentials 입력",
+        "허용값": [
+          "client_credentials"
+        ],
+        "예시값": "client_credentials"
+      },
+      {
+        "구분": "Body",
+        "element": "appkey",
+        "한글명": "앱키",
+        "type": "String",
+        "required": true,
+        "length": null,
+        "description_원문": null,
+        "허용값": null,
+        "예시값": "AxserEsdcredca....."
+      },
+      {
+        "구분": "Body",
+        "element": "secretkey",
+        "한글명": "시크릿키",
+        "type": "String",
+        "required": true,
+        "length": null,
+        "description_원문": null,
+        "허용값": null,
+        "예시값": "SEefdcwcforehDre2fdvc...."
+      }
+    ]
+  },
+  "response": {
+    "header": [],
+    "header_notes": "이 TR의 Response 표에는 Header 행이 없다.",
+    "body": [
+      {
+        "구분": "Body",
+        "element": "expires_dt",
+        "한글명": "만료일",
+        "type": "String",
+        "required": true,
+        "length": null,
+        "description_원문": null,
+        "예시값": "20241107083713",
+        "_해석": "예시가 14자리이므로 YYYYMMDDHHMMSS 형식으로 보인다. 시간대는 문서에 없다."
+      },
+      {
+        "구분": "Body",
+        "element": "token_type",
+        "한글명": "토큰타입",
+        "type": "String",
+        "required": true,
+        "length": null,
+        "description_원문": null,
+        "예시값": "bearer",
+        "_해석": "예시는 소문자 bearer이지만, 다른 TR의 authorization 헤더 설명은 'Bearer'로 적는다."
+      },
+      {
+        "구분": "Body",
+        "element": "token",
+        "한글명": "접근토큰",
+        "type": "String",
+        "required": true,
+        "length": null,
+        "description_원문": null,
+        "예시값": "WQJCwyqInphKnR3bSRtB9NE1lv...",
+        "_해석": "길이는 비어 있다. 참고로 다른 TR의 authorization 헤더 길이는 1000이다."
+      }
+    ],
+    "예시에만_있는_필드": [
+      {
+        "구분": "Body",
+        "element": "return_code",
+        "한글명": null,
+        "type": null,
+        "required": null,
+        "length": null,
+        "description_원문": null,
+        "예시값": 0,
+        "_해석": "예시는 따옴표 없는 숫자이며, 0은 정상 처리로 보인다."
+      },
+      {
+        "구분": "Body",
+        "element": "return_msg",
+        "한글명": null,
+        "type": null,
+        "required": null,
+        "length": null,
+        "description_원문": null,
+        "예시값": "정상적으로 처리되었습니다",
+        "_해석": "처리 결과 메시지로 보인다. 예시는 문자열이다."
+      }
+    ]
+  },
+  "request_example": {
+    "grant_type": "client_credentials",
+    "appkey": "AxserEsdcredca.....",
+    "secretkey": "SEefdcwcforehDre2fdvc...."
+  },
+  "response_example": {
+    "expires_dt": "20241107083713",
+    "token_type": "bearer",
+    "token": "WQJCwyqInphKnR3bSRtB9NE1lv...",
+    "return_code": 0,
+    "return_msg": "정상적으로 처리되었습니다"
+  },
+  "response_example_원문": "{\n    \"expires_dt\":\"20241107083713\",\n    \"token_type\":\"bearer\",\n    \"token\":\"WQJCwyqInphKnR3bSRtB9NE1lv...\"\n    \"return_code\":0,\n    \"return_msg\":\"정상적으로 처리되었습니다\"\n}",
+  "유의사항": {
+    "문서_근거": [
+      "grant_type에는 client_credentials를 입력한다. (12쪽)",
+      "TR 호출 한도는 초당 5회이다. (12쪽)",
+      "발급받은 토큰은 다른 TR 호출 시 토큰타입(\"Bearer\")을 붙여 authorization 헤더에 넣는다. (14쪽 등)",
+      "투자구분(실전/모의)이 다르면 앱키와 토큰을 사용할 수 없다. (오류 8030, 8031)",
+      "토큰을 발급받은 IP와 서비스를 요청하는 IP가 같아야 한다. (오류 8010)",
+      "IP가 등록되지 않았다는 오류(8050)가 나면 키움 REST API 홈페이지 > API 사용신청 화면에서 IP를 등록한다."
+    ],
+    "문서에_없는_내용": [
+      "토큰 유효기간",
+      "유효기간 안에 재발급할 때 기존 토큰의 처리",
+      "expires_dt의 시간대",
+      "실패 응답의 예시와 HTTP 상태 코드"
+    ],
+    "구현_권장사항_문서_외": [
+      "유효기간을 고정값으로 가정하지 말고 응답의 expires_dt로 만료를 판단한다.",
+      "appkey, secretkey, token은 코드나 로그에 남기지 않고 환경변수 등으로 관리한다."
+    ]
+  },
+  "관련_오류코드": {
+    "_notes": "문서는 오류코드를 TR별로 나누지 않는다. 공통 오류코드 39개 중 토큰 발급 및 사용과 관련된 것을 골라 분류했으며, 메시지는 원문이다.",
+    "발급_요청": [
+      {
+        "code": "1511",
+        "message": "필수 입력 값에 값이 존재하지 않습니다. 필수입력 파라미터={?}"
+      },
+      {
+        "code": "1517",
+        "message": "입력 값 형식이 올바르지 않습니다. 파라미터={?} 실패사유= {?}"
+      },
+      {
+        "code": "1700",
+        "message": "허용된 API 요청 개수를 초과하였습니다. 유량={?}, API ID={?}"
+      },
+      {
+        "code": "1701",
+        "message": "허용된 전체 요청 개수를 초과하였습니다. 총유량={?}"
+      },
+      {
+        "code": "1702",
+        "message": "허용된 그룹 요청 개수를 초과하였습니다. 총유량={?}, API_ID={?}"
+      },
+      {
+        "code": "1999",
+        "message": "예기치 못한 에러가 발생했습니다. 실패사유={?}"
+      },
+      {
+        "code": "8001",
+        "message": "App Key와 Secret Key 검증에 실패했습니다"
+      },
+      {
+        "code": "8002",
+        "message": "App Key와 Secret Key 검증에 실패했습니다. 실패사유={?}"
+      },
+      {
+        "code": "8006",
+        "message": "Access Token을 생성하는데 실패했습니다. 실패사유={?}"
+      },
+      {
+        "code": "8009",
+        "message": "Access Token을 발급하는데 실패했습니다. 실패사유={?}"
+      },
+      {
+        "code": "8011",
+        "message": "Access Token을 발급하는데 실패했습니다. 입력값에 grant_type이 들어오지 않았습니다"
+      },
+      {
+        "code": "8012",
+        "message": "Access Token을 발급하는데 실패했습니다. grant_type의 값이 맞지 않습니다"
+      },
+      {
+        "code": "8020",
+        "message": "입력파라미터로 appkey 또는 secretkey가 들어오지 않았습니다."
+      },
+      {
+        "code": "8030",
+        "message": "투자구분(실전/모의)이 달라서 Appkey를 사용할수가 없습니다"
+      },
+      {
+        "code": "8040",
+        "message": "단말기 인증에 실패했습니다"
+      },
+      {
+        "code": "8050",
+        "message": "IP가 등록되지 않았습니다. 키움 REST API 홈페이지 > API 사용신청 화면에서 IP를 등록해주세요."
+      },
+      {
+        "code": "8103",
+        "message": "토큰 인증 또는 단말기인증에 실패했습니다. 실패사유={?}"
+      }
+    ],
+    "발급된_토큰_사용": [
+      {
+        "code": "1513",
+        "message": "Http Header에 authorization 필드가 설정되어 있어야 합니다"
+      },
+      {
+        "code": "1514",
+        "message": "입력으로 들어온 Http Header의 authorization 필드 형식이 맞지 않습니다"
+      },
+      {
+        "code": "1515",
+        "message": "Http Header의 authorization 필드 내 Grant Type이 미리 정의된 형식이 아닙니다"
+      },
+      {
+        "code": "1516",
+        "message": "Http Header의 authorization 필드 내 Token이 정의되어 있지 않습니다"
+      },
+      {
+        "code": "8003",
+        "message": "Access Token을 조회하는데 실패했습니다. 실패사유={?}"
+      },
+      {
+        "code": "8005",
+        "message": "Token이 유효하지 않습니다"
+      },
+      {
+        "code": "8010",
+        "message": "Token을 발급받은 IP와 서비스를 요청한 IP가 동일하지 않습니다"
+      },
+      {
+        "code": "8031",
+        "message": "투자구분(실전/모의)이 달라서 Token를 사용할수가 없습니다"
+      }
+    ]
+  },
+  "관련_TR": [
+    {
+      "api_id": "au10002",
+      "api_명": "접근토큰폐기",
+      "url": "/oauth2/revoke",
+      "페이지": 13
+    }
+  ],
+  "_notes": [
+    "보정: 응답 예시 원문은 token 줄 끝에 쉼표가 없어 유효한 JSON이 아니다. response_example에는 쉼표를 넣었고, 원문은 response_example_원문에 두었다.",
+    "return_code와 return_msg는 Response 표에 없고 응답 예시에만 있어 따로 구분했다.",
+    "개요 칸은 비어 있고, 별도의 유의사항 항목도 없다. 유의사항은 다른 쪽의 설명과 오류코드에서 모았다.",
+    "모든 바디 필드의 Length 칸은 비어 있다."
+  ]
+}
