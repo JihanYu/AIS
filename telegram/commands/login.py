@@ -49,17 +49,29 @@ def handle(args: str) -> None:
     label, host_url, app_key, app_secret = _MODE_MAP[mode]
     send_message(f"⏳ {label} 토큰 발급 중...")
 
-    token = fn_au10001(host_url, app_key, app_secret)
-    if token:
-        set_session(token, mode, host_url)
+    result = fn_au10001(host_url, app_key, app_secret)
+    if result["success"]:
+        set_session(result["token"], mode, host_url, result["expires_dt"])
         h, m = renewal.get_renewal_time()
         renewal.start(stop_event)
-        print(f"[로그인 성공] {label} | 토큰: {token}")
+
+        exp = result["expires_dt"] or ""
+        exp_display = f"{exp[4:6]}/{exp[6:8]} {exp[8:10]}:{exp[10:12]}" if len(exp) >= 12 else "알 수 없음"
+
+        print(f"[로그인 성공] {label} | 토큰: {result['token']}")
         send_message(
             f"✅ {label} 로그인 성공\n"
-            f"토큰: <code>{token[:20]}…</code>\n"
+            f"토큰: <code>{result['token'][:20]}…</code>\n"
+            f"만료: {exp_display}\n"
             f"자동 갱신: 매일 <b>{h:02d}:{m:02d}</b>"
         )
     else:
-        print(f"[로그인 실패] {label} | 토큰 발급 실패")
-        send_message(f"❌ {label} 토큰 발급 실패. API 키와 서버 상태를 확인하세요.")
+        error_msg = ""
+        if result.get("return_code") is not None:
+            error_msg = f"[{result['return_code']}] "
+        if result.get("return_msg"):
+            error_msg += result["return_msg"]
+        if not error_msg:
+            error_msg = "API 키와 서버 상태를 확인하세요."
+        print(f"[로그인 실패] {label} | {error_msg}")
+        send_message(f"❌ {label} 토큰 발급 실패\n{error_msg}")

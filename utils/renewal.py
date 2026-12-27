@@ -38,18 +38,24 @@ def _do_renewal() -> None:
     else:
         app_key, app_secret, label = real_app_key, real_app_secret, "실제투자"
 
-    token = fn_au10001(host_url, app_key, app_secret)
+    result = fn_au10001(host_url, app_key, app_secret)
     now_str = datetime.now().strftime("%H:%M")
-    if token:
-        set_session(token, mode, host_url)
-        print(f"[토큰 갱신 성공] {label} {now_str} | 토큰: {token}")
+    if result["success"]:
+        set_session(result["token"], mode, host_url, result["expires_dt"])
+        print(f"[토큰 갱신 성공] {label} {now_str} | 토큰: {result['token']}")
         send_message(
             f"🔄 {label} 토큰 갱신 성공 ({now_str})\n"
-            f"토큰: <code>{token[:20]}…</code>"
+            f"토큰: <code>{result['token'][:20]}…</code>"
         )
     else:
-        print(f"[토큰 갱신 실패] {label} {now_str}")
-        send_message(f"❌ {label} 토큰 갱신 실패 ({now_str})")
+        error_msg = ""
+        if result.get("return_code") is not None:
+            error_msg = f"[{result['return_code']}] "
+        if result.get("return_msg"):
+            error_msg += result["return_msg"]
+        print(f"[토큰 갱신 실패] {label} {now_str} | {error_msg}")
+        fail_detail = f"\n{error_msg}" if error_msg else ""
+        send_message(f"❌ {label} 토큰 갱신 실패 ({now_str}){fail_detail}")
 
 
 def _renewal_loop() -> None:
