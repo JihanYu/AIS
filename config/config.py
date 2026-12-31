@@ -25,7 +25,6 @@ real_app_secret = lines[1]
 paper_app_key = lines[2]
 paper_app_secret = lines[3]
 
-# 텔레그램용 챗 아이디와 토큰
-telegram_chat_id = "8826401258"
-telegram_token = "9028841383:AAHlRvfYqBgGRpEVOVJJLj81Ftb2429J2a8"
-
+# 텔레그램용 토큰과 챗 아이디 (keys.txt 5번째 줄: 토큰, 6번째 줄: chat_id)
+telegram_token = lines[4].strip() if len(lines) > 4 else ""
+telegram_chat_id = lines[5].strip() if len(lines) > 5 else ""

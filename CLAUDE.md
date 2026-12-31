@@ -25,10 +25,10 @@ AIS/
 
 ## 핵심 설정 (`config/config.py`)
 
-- API 키는 `build/keys.txt`에서 로드 (줄 순서: 실거래 app_key, 실거래 app_secret, 모의 app_key, 모의 app_secret)
+- API 키·토큰은 `build/keys.txt`에서 로드 (줄 순서: 실거래 app_key, 실거래 app_secret, 모의 app_key, 모의 app_secret, 텔레그램 토큰, 텔레그램 chat_id)
 - 실거래: `https://api.kiwoom.com` / `wss://api.kiwoom.com:10000`
 - 모의투자: `https://mockapi.kiwoom.com` / `wss://mockapi.kiwoom.com:10000`
-- 텔레그램 토큰 및 chat_id도 `config.py`에서 관리
+- 텔레그램 토큰 및 chat_id도 `build/keys.txt`에서 읽어 `config.py`의 `telegram_token`, `telegram_chat_id`로 제공
 
 ## 개발 규칙
 
