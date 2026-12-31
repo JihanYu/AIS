@@ -3,3 +3,7 @@ build/
 
 # file
 
+
+# python cache
+__pycache__/
+*.pyc
